@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ekita Pattjoshi — Frontend Developer</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f7f7f5;
+      --text-primary: #1a1a1a;
+      --text-secondary: #5a5a5a;
+      --text-tertiary: #9a9a9a;
+      --border: #e8e8e4;
+      --accent: #185FA5;
+      --accent-bg: #E6F1FB;
+      --accent-border: #B5D4F4;
+      --accent-text: #185FA5;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --bg-secondary: #242424;
+        --text-primary: #f0f0f0;
+        --text-secondary: #aaaaaa;
+        --text-tertiary: #666666;
+        --border: #333333;
+        --accent-bg: #0c2340;
+        --accent-border: #1a4a7a;
+        --accent-text: #7ab8f5;
+      }
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Hero */
+    .hero { padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .hero-top { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .avatar {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: var(--accent-bg); border: 1.5px solid var(--accent-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 600; color: var(--accent-text);
+      flex-shrink: 0;
+    }
+    .name { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; }
+    .title-badge {
+      display: inline-block; margin-top: 5px;
+      font-size: 12px; font-weight: 500; padding: 3px 10px;
+      border-radius: 20px; background: var(--accent-bg);
+      border: 1px solid var(--accent-border); color: var(--accent-text);
+    }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 13px; color: var(--text-secondary); text-decoration: none;
+    }
+    .contact-item:hover { color: var(--accent-text); }
+    .contact-item svg { width: 14px; height: 14px; stroke: currentColor; flex-shrink: 0; }
+
+    /* Sections */
+    section { padding: 1.75rem 0; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: none; padding-bottom: 0; }
+    .sec-label {
+      font-size: 10.5px; font-weight: 600; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 1rem;
+    }
+
+    /* About */
+    .summary { font-size: 14.5px; color: var(--text-secondary); line-height: 1.75; }
+
+    /* Skills */
+    .skill-group { margin-bottom: 14px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group-label { font-size: 12px; font-weight: 500; color: var(--text-tertiary); margin-bottom: 6px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      font-size: 12px; padding: 3px 10px; border-radius: 20px;
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .pill.highlight {
+      background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent-text);
+    }
+
+    /* Experience */
+    .exp-item { margin-bottom: 1.75rem; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .exp-title { font-size: 15px; font-weight: 600; }
+    .exp-company { font-size: 13px; color: var(--accent-text); margin-top: 2px; }
+    .exp-date { font-size: 12px; color: var(--text-tertiary); white-space: nowrap; padding-top: 2px; }
+    .exp-bullets { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+    .exp-bullets li {
+      font-size: 13px; color: var(--text-secondary); line-height: 1.55;
+      padding-left: 16px; position: relative;
+    }
+    .exp-bullets li::before { content: "→"; position: absolute; left: 0; color: var(--text-tertiary); font-size: 11px; top: 2px; }
+
+    /* Projects */
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .project-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.2rem;
+    }
+    .project-card.featured { border-color: var(--accent-border); border-width: 1.5px; }
+    .proj-badge {
+      font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px;
+      background: var(--accent-bg); color: var(--accent-text);
+      display: inline-block; margin-bottom: 8px;
+    }
+    .proj-name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .proj-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 10px; }
+    .tech-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tech-pill {
+      font-size: 11px; padding: 2px 7px; border-radius: 10px;
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      color: var(--text-tertiary);
+    }
+
+    /* Education */
+    .edu-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 4px; padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .edu-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .edu-degree { font-size: 14px; font-weight: 600; }
+    .edu-school { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+    .edu-meta { text-align: right; }
+    .edu-year { font-size: 12px; color: var(--text-tertiary); }
+    .edu-grade { font-size: 13px; font-weight: 500; color: var(--accent-text); margin-top: 2px; }
+
+    /* Certifications */
+    .cert-list { display: flex; flex-direction: column; gap: 10px; }
+    .cert-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-secondary); }
+    .cert-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-text); flex-shrink: 0; margin-top: 5px; }
+
+    @media (max-width: 520px) {
+      body { padding: 1.5rem 1rem 3rem; }
+      .name { font-size: 22px; }
+      .project-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-top">
+      <div class="avatar">EP</div>
+      <div>
+        <div class="name">Ekita Pattjoshi</div>
+        <span class="title-badge">Frontend Developer</span>
+      </div>
+    </div>
+    <div class="contact-row">
+      <a class="contact-item" href="mailto:ekitapatthoshi@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        ekitapatthoshi@gmail.com
+      </a>
+      <a class="contact-item" href="tel:9178001381">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 0 0 .06 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.06 6.06l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        9178001381
+      </a>
+      <span class="contact-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Bengaluru, India
+      </span>
+      <a class="contact-item" href="https://linkedin.com/in/ekita-pattjoshi-41271029a" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/ekita-pattjoshi
+      </a>
+      <!-- ADD YOUR GITHUB URL BELOW -->
+      <a class="contact-item" href="https://github.com/YOUR_USERNAME" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        github.com/YOUR_USERNAME
+      </a>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section>
+    <div class="sec-label">About</div>
+    <p class="summary">Frontend Developer specialising in building responsive, scalable, and user-focused web applications using React, TypeScript, and modern JavaScript. Strong in component-based architecture, state management, and API integration — with a solid grasp of backend systems and full-stack workflows. Passionate about clean, maintainable code and continuously learning new technologies.</p>
+  </section>
+
+  <!-- Skills -->
+  <section>
+    <div class="sec-label">Skills</div>
+    <div class="skill-group">
+      <div class="skill-group-label">Frontend</div>
+      <div class="pills">
+        <span class="pill highlight">React.js</span>
+        <span class="pill highlight">TypeScript</span>
+        <span class="pill highlight">JavaScript</span>
+        <span class="pill highlight">Redux Toolkit</span>
+        <span class="pill highlight">React Hook Form</span>
+        <span class="pill">Material UI</span>
+        <span class="pill">Tailwind CSS</span>
+        <span class="pill">SCSS</span>
+        <span class="pill">HTML5</span>
+        <span class="pill">CSS3</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Backend & Cloud</div>
+      <div class="pills">
+        <span class="pill">Python</span>
+        <span class="pill">FastAPI</span>
+        <span class="pill">Node.js</span>
+        <span class="pill">Express</span>
+        <span class="pill">AWS (S3, Lambda, DynamoDB)</span>
+        <span class="pill">Azure</span>
+        <span class="pill">Docker</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Tools & Databases</div>
+      <div class="pills">
+        <span class="pill">Git & GitHub</span>
+        <span class="pill">VS Code</span>
+        <span class="pill">MySQL</span>
+        <span class="pill">PostgreSQL</span>
+        <span class="pill">CosmosDB</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section>
+    <div class="sec-label">Experience</div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Software Developer</div>
+          <div class="exp-company">Hebbale Academy</div>
+        </div>
+        <div class="exp-date">Feb 2025 – Feb 2026 · Bengaluru</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Built scalable, responsive web apps with React, TypeScript, HTML, CSS, and JavaScript</li>
+        <li>Implemented state management with Redux Toolkit and integrated REST APIs (FastAPI / Node.js)</li>
+        <li>Designed enterprise-grade interfaces using Material UI (MUI) and SCSS modules</li>
+        <li>Handled dynamic forms and validation using React Hook Form</li>
+        <li>Collaborated in team environments using Git and GitHub</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Software Developer Intern</div>
+          <div class="exp-company">Hebbale Academy</div>
+        </div>
+        <div class="exp-date">Sep 2024 – Jan 2025 · Remote</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Developed interactive web interfaces with HTML, CSS, JavaScript, and React</li>
+        <li>Integrated frontend with Python backend services; worked with AWS (S3, Lambda, DynamoDB)</li>
+        <li>Gained hands-on experience in Git workflows and real-world development practices</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section>
+    <div class="sec-label">Projects</div>
+    <div class="project-grid">
+      <div class="project-card featured">
+        <div class="proj-badge">Production · Featured</div>
+        <div class="proj-name">RapidAML Compliance Platform</div>
+        <div class="proj-desc">Enterprise AML & KYC compliance platform for global regulatory use. Built AML screening dashboards, KYC workflows, case management, and ongoing monitoring modules with feature-based architecture.</div>
+        <div class="tech-pills">
+          <span class="tech-pill">React</span>
+          <span class="tech-pill">TypeScript</span>
+          <span class="tech-pill">Redux Toolkit</span>
+          <span class="tech-pill">MUI</span>
+          <span class="tech-pill">FastAPI</span>
+          <span class="tech-pill">JWT Auth</span>
+          <span class="tech-pill">AWS S3</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-badge">Full-Stack</div>
+        <div class="proj-name">VacationEXP – Travel Portal</div>
+        <div class="proj-desc">Travel booking platform with curated experiences and customisable packages. Built interactive React frontend with Node.js/Express backend and Azure cloud integration.</div>
+        <div class="tech-pills">
+          <span class="tech-pill">React</span>
+          <span class="tech-pill">Node.js</span>
+          <span class="tech-pill">Express</span>
+          <span class="tech-pill">Azure</span>
+          <span class="tech-pill">CosmosDB</span>
+          <span class="tech-pill">Docker</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-badge">Cloud · Training</div>
+        <div class="proj-name">Home Inventory App</div>
+        <div class="proj-desc">Cloud-based inventory management app built during 45-day industry training. Serverless backend with AWS Lambda, S3 storage, and DynamoDB.</div>
+        <div class="tech-pills">
+          <span class="tech-pill">HTML/CSS/JS</span>
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">AWS Lambda</span>
+          <span class="tech-pill">S3</span>
+          <span class="tech-pill">DynamoDB</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="proj-badge">Web App</div>
+        <div class="proj-name">Library Management System</div>
+        <div class="proj-desc">Web-based system to manage library books, members, and issue/return records with a user-friendly interface and full CRUD functionality.</div>
+        <div class="tech-pills">
+          <span class="tech-pill">HTML</span>
+          <span class="tech-pill">CSS</span>
+          <span class="tech-pill">JavaScript</span>
+          <span class="tech-pill">PHP</span>
+          <span class="tech-pill">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section>
+    <div class="sec-label">Education</div>
+    <div class="edu-row">
+      <div>
+        <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+        <div class="edu-school">GIET University, Gunupur</div>
+      </div>
+      <div class="edu-meta">
+        <div class="edu-year">2022 – 2025</div>
+        <div class="edu-grade">CGPA 9.08</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <div>
+        <div class="edu-degree">Higher Secondary</div>
+        <div class="edu-school">Bolangir Public School</div>
+      </div>
+      <div class="edu-meta">
+        <div class="edu-year">2020 – 2022</div>
+        <div class="edu-grade">76.2%</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <div>
+        <div class="edu-degree">Matriculation</div>
+        <div class="edu-school">Little Angels Public School, Barpali</div>
+      </div>
+      <div class="edu-meta">
+        <div class="edu-year">2019 – 2020</div>
+        <div class="edu-grade">77%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section>
+    <div class="sec-label">Certifications</div>
+    <div class="cert-list">
+      <div class="cert-item"><div class="cert-dot"></div> NPTEL Certificate — Database Management System (DBMS)</div>
+      <div class="cert-item"><div class="cert-dot"></div> Good Competing Code — Hackathon, Hebbale Academy</div>
+      <div class="cert-item"><div class="cert-dot"></div> Industry Exposure Program — Hebbale Academy</div>
+    </div>
+  </section>
+
+</body>
+</html>
